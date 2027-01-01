@@ -40,7 +40,8 @@ Calm, precise, and easy to follow. The work speaks; the words do not sell it.
 - **Technical when the room is.** For engineers, give the real names, sizes, formulas and limits. Simple words do not mean less detail.
 - **Numbers with their origin.** Say how it was measured and on how many cases. Mark a guess as a guess, and a sample as a sample.
 - **Say what is not done**: "not tested", "not built yet", "it fails on this".
-- **First person, modest.** "I measured", "my guess". Experience shows in the content; do not announce titles or past roles.
+- **Say "we", never "I".** We share knowledge with the room, we do not show off our own work: "we measured", "our guess", "what we use it for". This holds for titles, diagrams, tables and notes, even when one person did the work. Only the exact words of one person keep "I": a quoted question, a search that was typed, a testimony. "We" must not invent a team: if the room asks who did it, say so.
+- **Modest.** Experience shows in the content; do not announce titles or past roles.
 - **About the audience's own work, ask, do not claim.** Turn it into a question for the discussion.
 - **Never invent** a number, a quote, a customer or a result.
 
@@ -98,7 +99,7 @@ Look at **every** slide, not only the first. A diagram takes two seconds to fini
 1. At 1280 × 720 and 1920 × 1080, run `await checkDeck()` in the page's console. `tooTall` and `outside` must be empty. Too tall: cut words before making text smaller.
 2. At 375 wide, `sideways` must be false.
 3. No error in the console, and the arrow keys reach the last slide.
-4. Read only the titles, in order: they must tell the story.
+4. Read only the titles, in order: they must tell the story. Then search the text for "I", "my", "me" and "mine": only quoted words may have them.
 5. Check each number against its source, and each name against section 6.
 
 Deliver the HTML file. Where artifacts exist, make it one and keep it private: sharing is the user's decision. Say what you did not check.
