@@ -89,7 +89,7 @@ White, quiet, a lot of empty space. If something can be removed, remove it.
 - The lines look drawn by hand; the text never does.
 - Arrows leave the edge of a box and stop 4 units before the next one. An arrow never crosses a box or a word.
 - **An arrow means "goes to".** When something is blocked, stop a short line at a big red cross. Never let an arrow reach what it cannot enter.
-- Icons come from the list in the template, one for each box at most.
+- Icons come from the list in the template, one for each box at most. When a title is too long for its box, the template leaves the icons of that row out: shorten the title to get them back.
 - Motion explains: dots follow the arrows, slides draw themselves once. It stops by itself when the computer asks for less motion.
 
 ## 5. Check, then deliver

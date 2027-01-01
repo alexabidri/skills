@@ -227,6 +227,8 @@ document.querySelectorAll("[data-land]").forEach((cover) => {
   const ridge = (k) => "M" + Array.from({ length: 71 }, (_, n) => `${n * 20 - 60} ${(land(k / 3, (n * 20 - 60) / 1280) - 390).toFixed(1)}`).join("L");
   cover.insertAdjacentHTML("afterbegin", `<svg class="ridges" viewBox="0 0 1280 330" preserveAspectRatio="none" aria-hidden="true">${Array.from({ length: 10 }, (_, k) => `<path class="${k === 6 ? "one" : ""}" d="${ridge(k)}"/>`).join("")}</svg>`);
 });
+// A long word can reach the icon in a narrow window: then the whole row goes without icons
+const fits = (el) => { const title = el.dataset.icon && el.querySelector("h3"); if (!title) return true; const words = document.createRange(); words.selectNodeContents(title); const { left } = el.getBoundingClientRect(); return [...words.getClientRects()].every((line) => line.right - left < el.offsetWidth - 40); };
 // Boxes and bars written in HTML: their outline, and the arrow from the one before
 const sketches = [...document.querySelectorAll(".flow>*, .sum>*, .bar b")];
 const sketch = new ResizeObserver((all) => all.forEach(({ target: el }) => {
@@ -234,7 +236,7 @@ const sketch = new ResizeObserver((all) => all.forEach(({ target: el }) => {
   let svg = el.querySelector(":scope>.sk");
   if (!svg) { svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("class", "sk"); svg.setAttribute("aria-hidden", "true"); el.append(svg); }
   seed = 100 + sketches.indexOf(el) * 10;
-  let out = frame(1, 1, w - 2, h - 2) + icon(el.dataset.icon, w - 36, 11);
+  let out = frame(1, 1, w - 2, h - 2) + ([...el.parentNode.children].every(fits) ? icon(el.dataset.icon, w - 36, 11) : "");
   if (before && el.parentNode.matches(".flow")) {
     const gap = el.offsetLeft - before.offsetLeft - before.offsetWidth, down = gap < 0, far = down ? el.offsetTop - before.offsetTop - before.offsetHeight : gap;
     const d = down ? `M${w / 2} ${6 - far}L${w / 2} -7` : `M${6 - far} ${h / 2}L-7 ${h / 2}`;
