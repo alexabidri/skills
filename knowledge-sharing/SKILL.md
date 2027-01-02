@@ -83,6 +83,9 @@ White, quiet, a lot of empty space. If something can be removed, remove it.
 | Two options | a table, the chosen column with `.pick` |
 | A few values | `.bars`, starting at zero and true to scale, the one that counts with `.hit` |
 | A formula or code | `pre` |
+| A wink to something the audience already knows | a `<p class="nod">`: the light bulb comes by itself |
+
+**The light bulb** links a new idea to a tool or a word the audience uses every day: "**This is hybrid search, as in OpenSearch:** keyword + semantic". The link in bold, then the difference, in one line. It must be true and checked, and it says nothing of how the audience works. One on a slide and two or three in a talk: more, and nobody sees them.
 
 ### Diagrams
 

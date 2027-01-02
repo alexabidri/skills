@@ -47,6 +47,7 @@ b{font-weight:600}.s,td small{font-size:var(--s);color:var(--soft)}
 .line{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.fill{stroke:none;fill:var(--paper)}
 .key>.sk .fill,.wide .key .fill{fill:var(--ink)}.warm>.sk .fill,.wide .warm .fill{fill:var(--lilac-light)}
 .icon .line{stroke-width:1.5}.key .icon .line{stroke:var(--paper)}
+.bulb{width:1.5em;height:1.5em;margin-right:.4em;vertical-align:-.35em;overflow:visible}.bulb .line{stroke-width:1.5}.bulb .fill{fill:var(--lilac)}
 
 /* Diagrams, drawn by script in an svg of 1200 units wide */
 .wide{overflow-x:auto}.wide svg{display:block;width:100%;max-height:54vh;font:400 16px var(--text)}
@@ -109,6 +110,7 @@ nav button{font:inherit;font-size:20px;color:inherit;border:0;background:none;wi
       <div><h3>Not found</h3><p class="s">The database answers once, and the cache keeps a copy for 60 seconds.</p></div>
       <div><h3>Price changed</h3><p class="s">The copy is removed at once, so the next request reads the new price.</p></div>
     </div>
+    <p class="nod"><b>Known as cache-aside:</b> the usual way to put Redis in front of a database.</p>
   </div>
 </section>
 
@@ -227,6 +229,8 @@ document.querySelectorAll("[data-land]").forEach((cover) => {
   const ridge = (k) => "M" + Array.from({ length: 71 }, (_, n) => `${n * 20 - 60} ${(land(k / 3, (n * 20 - 60) / 1280) - 390).toFixed(1)}`).join("L");
   cover.insertAdjacentHTML("afterbegin", `<svg class="ridges" viewBox="0 0 1280 330" preserveAspectRatio="none" aria-hidden="true">${Array.from({ length: 10 }, (_, k) => `<path class="${k === 6 ? "one" : ""}" d="${ridge(k)}"/>`).join("")}</svg>`);
 });
+// A light bulb before each wink to something the audience knows
+document.querySelectorAll(".nod").forEach((el) => el.insertAdjacentHTML("afterbegin", `<svg class="bulb" viewBox="0 0 24 24" aria-hidden="true">${stroke("M9 16.5C9 14 5.5 12.5 5.5 8.5A6.5 6.5 0 0 1 18.5 8.5C18.5 12.5 15 14 15 16.5Z", true, .4)}${stroke("M9.5 19.5H14.5M10.5 22H13.5", 0, .4)}</svg>`));
 // A long word can reach the icon in a narrow window: then the whole row goes without icons
 const fits = (el) => { const title = el.dataset.icon && el.querySelector("h3"); if (!title) return true; const words = document.createRange(); words.selectNodeContents(title); const { left } = el.getBoundingClientRect(); return [...words.getClientRects()].every((line) => line.right - left < el.offsetWidth - 40); };
 // Boxes and bars written in HTML: their outline, and the arrow from the one before
